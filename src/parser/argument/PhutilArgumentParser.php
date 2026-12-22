@@ -864,8 +864,10 @@ final class PhutilArgumentParser extends Phobject {
 
   private function mergeSpecs(array $specs) {
 
-    $short_map = mpull($this->specs, null, 'getShortAlias');
-    unset($short_map[null]);
+    $short_map = mpull(
+      mfilter($this->specs, 'getShortAlias'),
+      null,
+      'getShortAlias');
 
     $wildcard = null;
     foreach ($this->specs as $spec) {
